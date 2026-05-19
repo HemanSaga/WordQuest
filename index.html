@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Search Solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ───── HEADER ───── -->
+    <header>
+      <p class="header-eyebrow"> algorithm visualiser</p>
+      <h1 class="header-title">Word<span>Quest</span></h1>
+      <p class="header-desc">Play with word search algorithms in real-time</p>
+    </header>
+
+    <!-- ───── CONTROLS PANEL ───── -->
+    <div class="panel">
+      <div class="controls-grid">
+
+        <!-- Search word -->
+        <div class="field">
+          <label class="field-label" for="wordInput">Search word</label>
+          <input id="wordInput" class="field-input" type="text"
+                 maxlength="12" placeholder="e.g. FIND" value="FIND" />
+        </div>
+
+        <!-- Grid size -->
+        <div class="field">
+          <label class="field-label" for="sizeSelect">Grid size</label>
+          <div class="select-wrap">
+            <select id="sizeSelect" class="field-select">
+              <option value="6">6 × 6</option>
+              <option value="8">8 × 8</option>
+              <option value="10">10 × 10</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Algorithm -->
+        <div class="field">
+          <label class="field-label" for="algoSelect">Algorithm</label>
+          <div class="select-wrap">
+            <select id="algoSelect" class="field-select">
+              <option value="backtrack">Backtracking (DFS)</option>
+              <option value="brute">Brute Force</option>
+              <option value="dfs">DFS + visited set</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed -->
+      <div class="speed-row">
+        <span class="speed-label">Anim. speed</span>
+        <input id="speedSlider" class="speed-slider" type="range" min="1" max="5" value="3" />
+        <span id="speedVal" class="speed-val">3×</span>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="btn-row">
+        <button id="btnGenerate" class="btn" onclick="generateGrid()">Generate grid</button>
+        <button id="btnSearch"   class="btn btn-primary" onclick="startSearch()" disabled>Search</button>
+        <button id="btnReset"    class="btn" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <!-- ───── MAIN: GRID + STATS ───── -->
+    <div class="main-layout">
+
+      <!-- grid panel -->
+      <div class="grid-panel">
+        <div class="grid-panel-header">
+          <span class="grid-panel-title">Search space</span>
+          <span id="algoChip" class="algo-chip">Backtracking (DFS)</span>
+        </div>
+
+        <!-- grid lives here -->
+        <div class="ws-grid-scroll">
+          <div id="gridContainer">
+            <div class="grid-placeholder">
+              <span class="ph-icon">◻</span>
+              Hit <strong>Generate grid</strong> to begin
+            </div>
+          </div>
+        </div>
+
+        <!-- legend -->
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--blue-lo);border:1px solid var(--blue)"></div> Start
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--amber-lo);border:1px solid var(--amber)"></div> Visiting
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--green-lo);border:1px solid var(--green)"></div> Found
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--red-lo);border:1px solid var(--red)"></div> Failed
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--green);border:1px solid var(--green)"></div> Final match
+          </div>
+        </div>
+      </div>
+
+      <!-- stats sidebar -->
+      <div class="stats-panel">
+
+        <div class="stat-card">
+          <div class="stat-label">Cells visited</div>
+          <div id="statVisited" class="stat-val">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Backtracks</div>
+          <div id="statBacks" class="stat-val">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Time (ms)</div>
+          <div id="statTime" class="stat-val">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Grid size</div>
+          <div id="statSize" class="stat-val">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Status</div>
+          <span id="statusBadge" class="status-badge idle">idle</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ───── PATH LOG ───── -->
+    <div class="log-panel">
+      <div class="log-header">
+        <span class="log-title">// step-by-step trace</span>
+        <button class="log-clear-btn" onclick="clearLog()">clear</button>
+      </div>
+      <div id="logBody" class="log-body">
+        <!-- entries injected by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
